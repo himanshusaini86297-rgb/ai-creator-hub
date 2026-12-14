@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Creator Hub</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090914;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px;
+  background: #111126;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #292943;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #bd83ff;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 18px;
+  background: linear-gradient(135deg,#25104d,#11112d,#090914);
+}
+
+.hero h1 {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #bb7aff;
+}
+
+.hero p {
+  color: #c4bfd6;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+.section-title {
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 15px;
+}
+
+.tool {
+  background: #17172c;
+  border: 1px solid #333052;
+  padding: 22px 12px;
+  border-radius: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.tool:hover {
+  border-color: #ae70ff;
+  transform: translateY(-4px);
+}
+
+.tool .emoji {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.tool h3 {
+  font-size: 15px;
+}
+
+.panel {
+  background: #17172c;
+  padding: 22px;
+  border: 1px solid #333052;
+  border-radius: 15px;
+  margin-top: 30px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  background: #0c0c1b;
+  border: 1px solid #44405f;
+  border-radius: 9px;
+  color: white;
+  margin: 12px 0;
+  font-size: 15px;
+}
+
+button {
+  padding: 13px 20px;
+  background: linear-gradient(90deg,#8b42ed,#bd65ff);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .8;
+}
+
+.result {
+  margin-top: 15px;
+  padding: 14px;
+  background: #0c0c1b;
+  border-radius: 9px;
+  color: #d6b7ff;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+
+.preview {
+  max-width: 100%;
+  max-height: 300px;
+  display: none;
+  margin: 15px auto;
+  border-radius: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #aaa;
+  border-top: 1px solid #292943;
+  margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ AI Creator Hub</div>
+  <div>☰</div>
+</header>
+
+<section class="hero">
+  <h1>Create More With <span>AI</span></h1>
+  <p>
+    Your All-in-One AI Social Media Studio.<br>
+    Create Stories, Thumbnails, Captions & More.
+  </p>
+</section>
+
+<main class="container">
+
+<h2 class="section-title">✨ Explore AI Tools</h2>
+
+<div class="tools">
+
+<div class="tool" onclick="showTool('hashtags')">
+<div class="emoji">#️⃣</div>
+<h3>Hashtag Generator</h3>
+</div>
+
+<div class="tool" onclick="showTool('caption')">
+<div class="emoji">✍️</div>
+<h3>Caption Generator</h3>
+</div>
+
+<div class="tool" onclick="showTool('photo')">
+<div class="emoji">📸</div>
+<h3>AI Photo Studio</h3>
+</div>
+
+<div class="tool" onclick="showTool('story')">
+<div class="emoji">📱</div>
+<h3>Story Creator</h3>
+</div>
+
+<div class="tool" onclick="showTool('thumbnail')">
+<div class="emoji">🎬</div>
+<h3>YouTube Thumbnail</h3>
+</div>
+
+<div class="tool" onclick="showTool('ideas')">
+<div class="emoji">💡</div>
+<h3>Content Ideas</h3>
+</div>
+
+</div>
+
+<div class="panel" id="workspace">
+<h2>🚀 Welcome to AI Creator Hub</h2>
+<p style="margin-top:12px;color:#aaa">
+Choose any tool above to get started.
+</p>
+</div>
+
+</main>
+
+<footer>
+<p>© 2026 AI Creator Hub</p>
+<p style="margin-top:8px">Create • Design • Grow</p>
+</footer>
+
+<script>
+
+function showTool(tool) {
+
+let area = document.getElementById("workspace");
+
+if(tool === "hashtags") {
+area.innerHTML = `
+<h2> #️⃣ Hashtag Generator</h2>
+<input id="topic" placeholder="Enter your topic">
+<button onclick="generateTags()">Generate Hashtags</button>
+<div class="result" id="output">Your hashtags will appear here.</div>
+`;
+}
+
+if(tool === "caption") {
+area.innerHTML = `
+<h2>✍️ Caption Generator</h2>
+<input id="captionTopic" placeholder="Enter your post topic">
+<button onclick="generateCaption()">Generate Caption</button>
+<div class="result" id="captionOutput"></div>
+`;
+}
+
+if(tool === "photo" || tool === "story" || tool === "thumbnail") {
+area.innerHTML = `
+<h2>📸 ${tool === "photo" ? "AI Photo Studio" : tool === "story" ? "Story Creator" : "YouTube Thumbnail"}</h2>
+<p style="color:#aaa;margin-top:12px">Choose a photo from your phone:</p>
+<input type="file" id="photoFile" accept="image/*">
+<img id="preview" class="preview">
+<p style="color:#aaa;margin:10px 0">Photo preview tool. AI editing will be added later.</p>
+`;
+document.getElementById("photoFile").onchange = function(e) {
+let file = e.target.files[0];
+if(file) {
+let img = document.getElementById("preview");
+img.src = URL.createObjectURL(file);
+img.style.display = "block";
+}
+};
+}
+
+if(tool === "ideas") {
+area.innerHTML = `
+<h2>💡 Content Ideas</h2>
+<input id="ideaTopic" placeholder="Enter your niche">
+<button onclick="generateIdeas()">Generate Ideas</button>
+<div class="result" id="ideaOutput"></div>
+`;
+}
+
+area.scrollIntoView({behavior:"smooth"});
+}
+
+function generateTags() {
+let topic = document.getElementById("topic").value.trim();
+if(!topic) return alert("Enter a topic first!");
+
+let clean = topic.replace(/[^a-zA-Z0-9]/g,"");
+let tags = ["#"+clean,"#"+clean+"Ideas","#"+clean+"Lovers",
+"#Trending","#ExplorePage","#Instagram","#Creator",
+"#SocialMedia","#ContentCreator","#ViralContent"];
+
+document.getElementById("output").innerText = tags.join(" ");
+}
+
+function generateCaption() {
+let topic = document.getElementById("captionTopic").value.trim();
+if(!topic) return alert("Enter a topic first!");
+
+document.getElementById("captionOutput").innerText =
+"✨ "+topic+" ✨\n\nMaking every moment special!\nWhat do you think? Share your thoughts below! ❤️";
+}
+
+function generateIdeas() {
+let topic = document.getElementById("ideaTopic").value.trim();
+if(!topic) return alert("Enter your niche!");
+
+document.getElementById("ideaOutput").innerText =
+"1. Top 5 facts about "+topic+
+"\n2. Beginner's guide to "+topic+
+"\n3. Common mistakes in "+topic+
+"\n4. Amazing things about "+topic+
+"\n5. Tips and tricks for "+topic;
+}
+
+</script>
+
+</body>
+</html>
